@@ -1,11 +1,10 @@
 import './App.css';
+import DateCounter from './DateCounter';
 
 export default function App() {
   return (
-    <div>
-      <h1>
-        hello
-      </h1>
+    <div className='app'>
+      <DateCounter />
     </div>
   )
 }
