@@ -1,6 +1,10 @@
 // import NextButton from "./NextButton"
 
-export default function FinishScreen({ points, totalPossiblePoints, highScore, dispatch }) {
+import { useQuiz } from "../contexts/QuizContext"
+
+export default function FinishScreen() {
+    const { points, totalPossiblePoints, highScore, onRestart } = useQuiz()
+
     const percentage = (points / totalPossiblePoints) * 100
 
     console.log(localStorage.getItem('highScore'))
@@ -21,7 +25,7 @@ export default function FinishScreen({ points, totalPossiblePoints, highScore, d
 
             <button
                 className="btn btn-ui"
-                onClick={() => dispatch({ type: 'restart' })}
+                onClick={onRestart}
             >
                 Restart Quiz
             </button>

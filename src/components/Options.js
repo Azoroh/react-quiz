@@ -1,15 +1,10 @@
-export default function Options({ question, dispatch, answer }) {
+import { useQuiz } from "../contexts/QuizContext"
 
-    // const [answer, setAnswer] = useState(null)
-    // const correct = answer === question.correctOption
+export default function Options() {
+    const { questions, currentIndex, answer, onAnswer } = useQuiz()
 
-    // function handleAnswer(i) {
-    //     setAnswer(answer => answer === i ? null : i)
-    //     // setAnswer(i)
-    // }
-
+    const question = questions[currentIndex]
     const hasAnswered = answer !== null
-
 
     return (
         <ul className="options">
@@ -27,7 +22,7 @@ export default function Options({ question, dispatch, answer }) {
                         }`}
 
                     key={option}
-                    onClick={() => dispatch({ type: 'newAnswer', payload: i })}
+                    onClick={() => onAnswer(i)}
                 >
                     {option}
                 </button>

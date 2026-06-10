@@ -1,18 +1,20 @@
 import { useEffect } from "react"
+import { useQuiz } from "../contexts/QuizContext"
 
-export default function Timer({ dispatch, secondsRemaining }) {
+export default function Timer() {
+
+    const { onTick, secondsRemaining } = useQuiz()
     const minutes = Math.floor(secondsRemaining / 60)
     const seconds = secondsRemaining % 60
 
 
-    console.log(secondsRemaining)
     useEffect(() => {
         const intervalId = setInterval(() => {
-            dispatch({ type: 'timer' })
+            onTick()
         }, 1000)
 
         return () => clearInterval(intervalId)
-    }, [dispatch])
+    }, [onTick])
 
     return (
         <div className="timer">
