@@ -138,28 +138,24 @@ export function QuizProvider({ children }) {
     answer,
   );
 
-  return (
-    <QuizContext.Provider
-      value={{
-        questions,
-        status,
-        currentIndex,
-        answer,
-        points,
-        highScore,
-        secondsRemaining,
-        totalPossiblePoints,
-        onStart: () => dispatch({ type: "startGame" }),
-        onAnswer: (i) => dispatch({ type: "newAnswer", payload: i }),
-        onTick: () => dispatch({ type: "timer" }),
-        onNext: () => dispatch({ type: "nextQuestion" }),
-        onFinish: () => dispatch({ type: "finish" }),
-        onRestart: () => dispatch({ type: "restart" }),
-      }}
-    >
-      {children}
-    </QuizContext.Provider>
-  );
+  const value = {
+    questions,
+    status,
+    currentIndex,
+    answer,
+    points,
+    highScore,
+    secondsRemaining,
+    totalPossiblePoints,
+    onStart: () => dispatch({ type: "startGame" }),
+    onAnswer: (i) => dispatch({ type: "newAnswer", payload: i }),
+    onTick: () => dispatch({ type: "timer" }),
+    onNext: () => dispatch({ type: "nextQuestion" }),
+    onFinish: () => dispatch({ type: "finish" }),
+    onRestart: () => dispatch({ type: "restart" }),
+  };
+
+  return <QuizContext.Provider value={value}>{children}</QuizContext.Provider>;
 }
 
 export function useQuiz() {
